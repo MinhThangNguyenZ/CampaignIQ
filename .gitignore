@@ -1,0 +1,12 @@
+
+venv/
+.venv/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/
+data/processed/
+.ipynb_checkpoints/
+profiles.yml
+.streamlit/secrets.toml
