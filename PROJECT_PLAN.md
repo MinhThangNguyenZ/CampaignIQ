@@ -2,9 +2,9 @@
 
 **Business question** — Which promotional email, if any, generates enough additional customer spending to justify sending it? With a limited budget, who should receive it?
 
-**Progress** — Local ingestion and warehouse models are verified. Snowflake remains opt-in and has not been run against a live account.
+**Progress** — The local dbt project builds four views and passes 25 data tests. Live Snowflake execution remains optional.
 
-**Next step** — Build customer and channel comparisons with SQL.
+**Next step** — Estimate each email’s effect against the shared control.
 
 ## Run the first analysis
 
@@ -46,11 +46,11 @@ Establish what one row represents and which metrics are trustworthy before build
 
 ### 3 · Advanced SQL analytics
 
-Give analysts reusable queries for comparing campaigns across customer groups.
+- [x] Build [customer segments](sql/customer_segments.sql) from recency, prior spending and channel.
+- [x] Use CTEs and window functions to rank segments and calculate running revenue shares.
+- [x] Verify 32 customer segments and six [email and channel comparisons](sql/channel_comparison.sql) against pandas.
 
-- [ ] Define segments from prior spending, purchase recency and channel.
-- [ ] Use CTEs and window functions to rank segments and calculate each segment’s share of revenue.
-- [ ] Compare purchasing behavior and campaign performance with the no-email group. Check SQL results against pandas.
+[SQL notes and interview question](sql/README.md)
 
 ### 4 · Statistical experimentation
 

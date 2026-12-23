@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: customer_segments
+    description: One row per channel, recency band and prior spend band, pooled across assignments.
+    columns:
+      - name: customers
+        data_tests: [not_null]
+      - name: channel_rank
+        description: Rank within the customer's prior purchase channel by observed revenue.
+  - name: channel_comparison
+    description: One row per email and purchase channel, with a matching no-email baseline.
+    columns:
+      - name: control_conversion
+        data_tests: [not_null]
+      - name: control_revenue
+        data_tests: [not_null]
