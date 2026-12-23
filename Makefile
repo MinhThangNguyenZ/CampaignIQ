@@ -1,0 +1,17 @@
+PYTHON ?= venv/bin/python
+
+# Some macOS wheels bundle OpenMP with scikit-learn instead of installing it globally.
+# Scope the library path to these commands. No shell profile changes are needed.
+ifeq ($(shell uname -s),Darwin)
+SKLEARN_OMP := $(wildcard venv/lib/python*/site-packages/sklearn/.dylibs/libomp.dylib)
+ifneq ($(SKLEARN_OMP),)
+export DYLD_LIBRARY_PATH := $(abspath $(dir $(firstword $(SKLEARN_OMP))))$(if $(DYLD_LIBRARY_PATH),:$(DYLD_LIBRARY_PATH))
+endif
+endif
+
+.PHONY: uplift test
+uplift:
+	$(PYTHON) -m src.uplift
+
+test:
+	$(PYTHON) -m unittest discover -s tests -v

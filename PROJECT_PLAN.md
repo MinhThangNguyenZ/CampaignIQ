@@ -2,9 +2,9 @@
 
 **Business question** — Which promotional email, if any, generates enough additional customer spending to justify sending it? With a limited budget, who should receive it?
 
-**Progress** — Both email-versus-control analyses are complete. [Effect sizes and uncertainty](docs/experiment.md) are reported separately from observed sales.
+**Progress** — The experiment and [held-out ranking evaluation](docs/uplift.md) are verified. The women’s ranking beat random targeting on this split and the men’s ranking trailed it.
 
-**Next step** — Evaluate customer targeting on held-out assignments.
+**Next step** — Show observed results, estimates and simulated budgets in separate views.
 
 ## Run the first analysis
 
@@ -62,11 +62,11 @@ These comparisons do not test whether the two emails differ from one another.
 
 ### 5 · Uplift modeling
 
-Find customers whose purchasing behavior is likely to change because of an email.
+- [x] Reserve a stratified 30% holdout and fit preprocessing on training rows only.
+- [x] Fit [XGBoost models](src/uplift.py) for each email and control and score the difference in purchase probability.
+- [x] Compare Qini and cumulative gains against random targeting at equal coverage. [Test](tests/test_uplift.py) ties, leakage and curve endpoints.
 
-- [ ] Reserve a test set before fitting or tuning. Keep each campaign and control represented. Use only information available before assignment as customer features.
-- [ ] Estimate treatment effects for each email versus control with XGBoost and scikit-learn.
-- [ ] Evaluate targeting on held-out data with uplift and Qini curves. Compare with random targeting at the same audience size.
+The signed Qini areas were −1.14 for the men’s email and +5.32 for the women’s. These unnormalized values describe one holdout.
 
 ### 6 · Interactive web application
 
