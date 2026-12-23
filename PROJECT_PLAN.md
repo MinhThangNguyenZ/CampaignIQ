@@ -2,9 +2,9 @@
 
 **Business question** — Which promotional email, if any, generates enough additional customer spending to justify sending it? With a limited budget, who should receive it?
 
-**Progress** — The experiment and [held-out ranking evaluation](docs/uplift.md) are verified. The women’s ranking beat random targeting on this split and the men’s ranking trailed it.
+**Progress** — The [interactive app](dashboard/app.py) and analysis are verified locally. Snowflake and public hosting are optional and have not been activated.
 
-**Next step** — Show observed results, estimates and simulated budgets in separate views.
+**Next step** — Package the app, run clean-checkout checks and publish the engineering and business notes.
 
 ## Run the first analysis
 
@@ -70,11 +70,12 @@ The signed Qini areas were −1.14 for the men’s email and +5.32 for the women
 
 ### 6 · Interactive web application
 
-Help a decision-maker explore evidence and test budget assumptions separately.
+- [x] Build overview, experiment, customer intelligence and budget views with Streamlit and Plotly.
+- [x] Produce an [aggregate snapshot](src/snapshot.py) so the demo needs no customer-level data or warehouse credentials.
+- [x] Use budget, cost, margin, audience size and requested reach to compare ranked and random targeting at the same affordable contact count.
+- [x] Separate measured outcomes from estimated effects and simulations. Test zero budget, full reach, fractional costs and negative profit.
 
-- [ ] Build Executive Overview, Campaign Experiment Analysis and Customer Intelligence views in Streamlit and Plotly.
-- [ ] Build the Interactive Budget Optimization Simulator with controls for budget, cost per email, profit margin and targeting percentage.
-- [ ] Show measured results separately from simulated revenue and profit. Explain assumptions and test zero-budget and full-audience cases.
+[Simulation notes](docs/simulator.md) · **Interview question** — Why interpolate cumulative revenue instead of average revenue per selected customer?
 
 ### 7 · Production and deployment
 

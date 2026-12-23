@@ -1,0 +1,66 @@
+/* Keep the narrative and chart widths aligned on large screens. */
+.stMainBlockContainer {max-width: 1240px; padding: 1.8rem 3.4rem 3rem;}
+header[data-testid="stHeader"] {background: transparent; height: 2rem;}
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"]) {
+    border-color: #dce4ec;
+}
+.st-key-comparison, .st-key-summary, .st-key-effects, .st-key-history,
+.st-key-uplift, .st-key-inputs, .st-key-scenario {
+    background: #fff; border-radius: 14px; border: 1px solid #dfe6ee;
+    padding: 1.15rem 1.35rem; box-shadow: 0 2px 4px #16315304;
+}
+.ciq-brand, .ciq-title, .ciq-tile, .ciq-note, .ciq-table, .ciq-panel {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #152b45; font-variant-numeric: tabular-nums;
+}
+.ciq-brand, .ciq-title {display:flex; align-items:center; justify-content:space-between; gap:14px;}
+.ciq-brand strong {font-size: 23px; letter-spacing:-.95px; line-height:1;}
+.ciq-brand strong span {color:#245ac2;}
+.ciq-brand > div {display:flex; align-items:center; gap:10px;}
+.ciq-mark {display:flex;align-items:flex-end;gap:3px;padding:8px;width:34px;height:34px;
+    border-radius:10px;background:#17345c;box-sizing:border-box;}
+.ciq-mark i {width:4px;border-radius:2px;background:#ecf4ff;height:9px;}
+.ciq-mark i:nth-child(2) {height:14px;}
+.ciq-mark i:last-child {height:18px;background:#77dacb;}
+.ciq-source {color:#52657b;font-size:13px;}
+.st-key-view [role="radiogroup"] {display:flex; flex-direction:row; gap:1.7rem;
+    border-bottom: 1px solid #d4deeb; width:100%; padding:0;}
+.st-key-view label[data-baseweb="radio"] {margin:0; padding:8px 0 12px; border-bottom:3px solid transparent;}
+.st-key-view label[data-baseweb="radio"] > div:first-child {display:none;}
+.st-key-view label[data-baseweb="radio"] [data-testid="stMarkdownContainer"] p {
+    font-size:14px; font-weight:550; color:#52657b;}
+.st-key-view label[data-baseweb="radio"]:has(input:checked) {border-color:#265dc2;}
+.st-key-view label[data-baseweb="radio"]:has(input:checked) p {color:#2055af}
+.st-key-view label[data-baseweb="radio"]:has(input:focus-visible) {outline:2px solid #245ac2;}
+.st-key-view label[data-baseweb="radio"]:hover p {color:#225eba;}
+.ciq-title {padding:.35rem 0 .15rem;}
+.ciq-title h1 {margin:0 !important;padding:0 !important;line-height:1.25;font-size:clamp(25px,3vw,33px);letter-spacing:-1.2px;font-weight:700;}
+.ciq-title p, .ciq-panel p {font-size:14px;margin:4px 0 0;color:#53677b;}
+.ciq-panel h2 {font-size:18px;font-weight:650;letter-spacing:-.45px;padding:0 !important;margin:0 !important;line-height:1.3;}
+.ciq-status {font-size:12px; color:#116358;background:#e1f3ef;padding:6px 11px;
+    white-space:nowrap;border-radius:6px;font-weight:600;}
+.ciq-status.sim {background:#fff0d3;color:#894506;}
+.ciq-tiles {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;}
+.ciq-tile {border:1px solid #dfe6ee; background:#fff; border-radius:13px; padding:14px 18px;}
+.ciq-tile span {font-size:13px;font-weight:550;color:#4c6077;}
+.ciq-tile b {display:block;font-size:clamp(21px,2.35vw,31px);font-weight:650;letter-spacing:-1px;
+    margin:3px 0;line-height:1.25;overflow-wrap:anywhere;}
+.ciq-tile small {font-size:12px;color:#596e84;}
+.ciq-note {background:#e9effb; color:#204879;padding:14px 18px;border-radius:10px;
+    font-size:14px;line-height:1.6;}
+.ciq-table {overflow-x:auto;}
+.ciq-table table {width:100%;font-size:14px;border-collapse:collapse;}
+.ciq-table td, .ciq-table th {text-align:right;white-space:nowrap; padding:12px 10px;border:0;border-bottom:1px solid #e8edf3;}
+.ciq-table th {color:#53667d; font-weight:550; font-size:12px;background:#f5f8fb;}
+.ciq-table td:first-child, .ciq-table th:first-child {text-align:left; font-weight:600;}
+.ciq-table tr:last-child td {border-bottom:none;}
+.ciq-table td i {display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:9px;}
+@media(max-width:800px) {
+    .stMainBlockContainer {padding:2.6rem 1.1rem;}
+    .ciq-tiles {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+    .ciq-tile {padding:13px;}
+    .ciq-brand .ciq-source {display:none;}
+    .ciq-title {flex-wrap:wrap;}
+    .st-key-view [role="radiogroup"] {gap:0 1rem;}
+    .st-key-view label[data-baseweb="radio"] [data-testid="stMarkdownContainer"] p {font-size:13px;}
+}
