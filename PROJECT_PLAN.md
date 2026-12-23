@@ -2,9 +2,9 @@
 
 **Business question** — Which promotional email, if any, generates enough additional customer spending to justify sending it? With a limited budget, who should receive it?
 
-**Progress** — The local dbt project builds four views and passes 25 data tests. Live Snowflake execution remains optional.
+**Progress** — Both email-versus-control analyses are complete. [Effect sizes and uncertainty](docs/experiment.md) are reported separately from observed sales.
 
-**Next step** — Estimate each email’s effect against the shared control.
+**Next step** — Evaluate customer targeting on held-out assignments.
 
 ## Run the first analysis
 
@@ -54,11 +54,11 @@ Establish what one row represents and which metrics are trustworthy before build
 
 ### 4 · Statistical experimentation
 
-Quantify how much uncertainty surrounds the observed differences.
+- [x] Document the two comparisons and retrospective outcome choices.
+- [x] [Estimate conversion lift and revenue differences](src/experiment.py) with pointwise 95% confidence intervals.
+- [x] Adjust four tests together using Holm’s method. Check inference and denominators with [synthetic tests](tests/test_experiment.py).
 
-- [ ] Document hypotheses and outcomes for the two A/B comparisons against the shared control. Identify questions prompted by the exploratory analysis.
-- [ ] Use SciPy and Statsmodels to estimate absolute and relative conversion lift, incremental revenue and confidence intervals.
-- [ ] Test for statistical significance, adjust for multiple comparisons and explain whether each effect matters to the business.
+These comparisons do not test whether the two emails differ from one another.
 
 ### 5 · Uplift modeling
 
