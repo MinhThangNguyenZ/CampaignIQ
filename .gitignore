@@ -10,3 +10,22 @@ data/processed/
 .ipynb_checkpoints/
 profiles.yml
 .streamlit/secrets.toml
+
+# Local guidance and development artifacts
+AGENTS.md
+.env.*
+!.env.example
+*.p8
+*.pem
+*.key
+.pytest_cache/
+.coverage
+.venv-*/
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+warehouse/.user.yml
+logs/
+target/
+*.duckdb
+*.duckdb.wal
