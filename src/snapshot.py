@@ -1,4 +1,5 @@
 """Build the small, aggregate-only dataset shipped with the Streamlit demo."""
+import argparse
 import json
 import logging
 
@@ -28,7 +29,7 @@ def build_snapshot() -> dict:
         cohorts = db.sql("""
             select channel, months_since_purchase, prior_spend_band,
                    customers, buyers, revenue, channel_rank
-            from analytics.customer_segments order by channel, channel_rank
+            from analytics.customer_segments order by channel, channel_rank, months_since_purchase, prior_spend_band
         """).df()
         channels = db.sql("""
             select channel, segment, customers, buyers, conversion_gap_pp,
@@ -60,11 +61,30 @@ def build_snapshot() -> dict:
             for name, table in tables.items()}
 
 
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify the saved report without writing it.")
+    args = parser.parse_args()
     snapshot = build_snapshot()
+    if args.check:
+        saved = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        if saved.keys() != snapshot.keys():
+            raise ValueError("Dashboard tables changed. Review the schema and run make snapshot.")
+        for name, rows in snapshot.items():
+            # Compare values, not JSON bytes. Platforms may round the last decimal differently.
+            pd.testing.assert_frame_equal(
+                pd.DataFrame(saved[name]), pd.DataFrame(rows), obj=name, rtol=1e-7, atol=1e-12,
+            )
+        logging.info("Dashboard matches the regenerated aggregate tables.")
+        return
+
     content = json.dumps(snapshot, indent=2, allow_nan=False)
     temporary = OUTPUT.with_suffix(".json.tmp")
     temporary.write_text(content + "\n", encoding="utf-8")
     temporary.replace(OUTPUT)
     logging.info("Updated %s with %s", OUTPUT.name, {k: len(v) for k, v in snapshot.items()})
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    main()

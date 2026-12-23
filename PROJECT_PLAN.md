@@ -2,9 +2,9 @@
 
 **Business question** — Which promotional email, if any, generates enough additional customer spending to justify sending it? With a limited budget, who should receive it?
 
-**Progress** — The [interactive app](dashboard/app.py) and analysis are verified locally. Snowflake and public hosting are optional and have not been activated.
+**Progress** — The [interactive app](dashboard/app.py) and all seven phases of code are implemented. Live Snowflake execution and public hosting remain optional.
 
-**Next step** — Package the app, run clean-checkout checks and publish the engineering and business notes.
+**Next step** — Review the [business recommendation](docs/executive-report.md) and [delivery checks](https://github.com/MinhThangNguyenZ/CampaignIQ/actions). Obtain approval before any live deployment.
 
 ## Run the first analysis
 
@@ -79,8 +79,8 @@ The signed Qini areas were −1.14 for the men’s email and +5.32 for the women
 
 ### 7 · Production and deployment
 
-Make the project reproducible for reviewers and easy to demonstrate.
-
-- [ ] Add automated tests, logging, error handling and GitHub Actions for continuous integration and deployment.
-- [ ] Write the README, setup guide, architecture diagrams and executive report with findings and limitations.
-- [ ] Verify the project from a clean checkout, review what will be public and deploy the application after approval.
+- [x] Add Python tests, dbt tests, application error handling and a [GitHub Actions workflow](.github/workflows/campaigniq.yml).
+- [x] Document setup in the [README](README.md), the [architecture and release process](docs/operations.md) and an [executive report](docs/executive-report.md).
+- [x] Install the app on a clean checkout, verify the public dataset download and test the four views.
+- [x] Provide a [container definition](Dockerfile) and a manually triggered deployment job.
+- [ ] Approve a host, deploy publicly and verify the released application.

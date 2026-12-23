@@ -7,10 +7,10 @@ Run the commands from the repository root. The default target uses DuckDB on dis
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r warehouse/requirements.txt
-cp -n warehouse/profiles.example.yml warehouse/profiles.yml
+test -f warehouse/profiles.yml || cp warehouse/profiles.example.yml warehouse/profiles.yml
 .venv/bin/python -m src.data --download
 .venv/bin/python -m src.warehouse
-.venv/bin/dbt build --project-dir warehouse --profiles-dir warehouse
+.venv/bin/dbt build --project-dir warehouse --profiles-dir warehouse --target local
 .venv/bin/python -m unittest discover -s tests -p test_warehouse.py
 ```
 

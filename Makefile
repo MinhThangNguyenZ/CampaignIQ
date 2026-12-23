@@ -22,3 +22,17 @@ snapshot:
 
 app:
 	$(PYTHON) -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.headless true
+
+.PHONY: data warehouse verify
+data:
+	$(PYTHON) -m src.data --download
+
+warehouse: data
+	test -f warehouse/profiles.yml || cp warehouse/profiles.example.yml warehouse/profiles.yml
+	.venv/bin/python -m src.warehouse
+	.venv/bin/dbt build --project-dir warehouse --profiles-dir warehouse --target local
+
+verify: warehouse
+	$(PYTHON) -m src.experiment
+	$(PYTHON) -m src.snapshot --check
+	$(PYTHON) -m unittest discover -s tests -v

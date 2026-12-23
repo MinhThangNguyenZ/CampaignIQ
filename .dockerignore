@@ -1,0 +1,13 @@
+**
+!dashboard/
+dashboard/**
+!dashboard/__init__.py
+!dashboard/app.py
+!dashboard/charts.py
+!dashboard/simulator.py
+!dashboard/style.css
+!dashboard/summary.json
+!dashboard/requirements.txt
+!.streamlit/
+.streamlit/**
+!.streamlit/config.toml
