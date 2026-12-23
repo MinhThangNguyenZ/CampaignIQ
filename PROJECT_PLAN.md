@@ -2,9 +2,9 @@
 
 **Business question** — Which promotional email, if any, generates enough additional customer spending to justify sending it? With a limited budget, who should receive it?
 
-**Progress** — The [Phase 1 analysis](notebooks/01_data_exploration.ipynb) is complete and verified.
+**Progress** — Local ingestion and warehouse models are verified. Snowflake remains opt-in and has not been run against a live account.
 
-**Next step** — Build a repeatable local ingestion pipeline and verify it against the notebook. Snowflake execution requires separate approval.
+**Next step** — Build customer and channel comparisons with SQL.
 
 ## Run the first analysis
 
@@ -36,12 +36,13 @@ Establish what one row represents and which metrics are trustworthy before build
 
 ### 2 · Cloud data engineering
 
-Make repeated loads reliable and keep transformations easy to audit.
+- [x] [Automate CSV ingestion](src/data.py) with a checksum and a fallback download.
+- [x] [Load a complete snapshot](src/warehouse.py) and verify that repeat loads preserve 64,000 assignments.
+- [x] Build [dbt staging and campaign models](warehouse/README.md) with a local DuckDB target and optional Snowflake configuration.
+- [x] Test required fields, allowed values and outcome consistency and reconcile spending by campaign.
+- [ ] Approve costs and access before running a live Snowflake build. Local tests exercise the cloud upload with mocks.
 
-- [ ] Agree on Snowflake costs and access before setup. Keep secrets outside the repository.
-- [ ] Automate Python ingestion. Ensure that loading the same file twice cannot double the row count.
-- [ ] Build dbt staging and analytical models. Document each table’s row definition and standardize category labels.
-- [ ] Test required fields, allowed values and outcome consistency. Reconcile row counts and revenue with Phase 1.
+**Interview question** — How can a loader prevent double-counting without dropping identical purchases?
 
 ### 3 · Advanced SQL analytics
 

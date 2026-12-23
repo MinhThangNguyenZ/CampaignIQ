@@ -1,0 +1,55 @@
+version: 2
+
+sources:
+  - name: campaigniq_raw
+    schema: campaigniq_raw
+    tables:
+      - name: hillstrom
+        description: One row per assignment in the original Hillstrom snapshot.
+        columns:
+          - name: assignment_id
+            description: One-based position in the verified CSV, including repeated rows.
+            data_tests: [not_null, unique]
+
+models:
+  - name: stg_hillstrom
+    description: One row per assignment with dollar amounts in cents precision and normalized area labels.
+    columns:
+      - name: assignment_id
+        data_tests: [not_null, unique]
+      - name: recency
+        description: Months since the last purchase before assignment.
+        data_tests: [not_null]
+      - name: history_segment
+        data_tests: [not_null]
+      - name: history
+        description: Spending in the previous year.
+        data_tests: [not_null]
+      - name: mens
+        data_tests: [not_null]
+      - name: womens
+        data_tests: [not_null]
+      - name: zip_code
+        description: Area category rather than a postal identifier.
+        data_tests: [not_null]
+      - name: newbie
+        data_tests: [not_null]
+      - name: channel
+        data_tests: [not_null]
+      - name: segment
+        description: Randomized assignment to one of two promotions or the control.
+        data_tests: [not_null]
+      - name: visit
+        data_tests: [not_null]
+      - name: conversion
+        data_tests: [not_null]
+      - name: spend
+        description: Observed two-week spending, including zero.
+        data_tests: [not_null]
+  - name: campaign_metrics
+    description: One row for each assigned campaign, including the no-email control.
+    columns:
+      - name: segment
+        data_tests: [not_null, unique]
+      - name: revenue_per_customer
+        description: Spending per assigned customer, including non-buyers.

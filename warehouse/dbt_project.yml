@@ -1,0 +1,13 @@
+name: campaigniq
+version: "1.0.0"
+config-version: 2
+profile: campaigniq
+model-paths: ["models", "../sql"]
+test-paths: ["tests"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  campaigniq:
+    +materialized: view

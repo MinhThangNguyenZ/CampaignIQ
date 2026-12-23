@@ -1,0 +1,6 @@
+dbt-core==1.10.23
+dbt-duckdb==1.9.6
+duckdb==1.4.5
+numpy==2.0.2
+pandas==2.3.3
+urllib3==1.26.20; python_version < "3.10"
